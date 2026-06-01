@@ -1,54 +1,39 @@
 import { motion } from "motion/react";
 import { ImagePlus } from "lucide-react";
 
-const polaroids = [
-  { label: "Travelling 🌍", rotate: -6, color: "var(--sky)" },
-  { label: "Anchoring 🎤", rotate: 4, color: "var(--coral)" },
-  { label: "Hackathons 💻", rotate: -3, color: "var(--sun)" },
-  { label: "Riding 🏍️", rotate: 5, color: "var(--teal)" },
-  { label: "Reading 📚", rotate: -5, color: "var(--grape)" },
-  { label: "Going Out ✨", rotate: 3, color: "var(--coral)" },
-];
+const hobbies = ["Travel", "Anchoring", "Hackathons", "Riding", "Reading", "Fashion"];
 
 export function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-12 text-center">
-        <p className="font-hand text-2xl text-grape">who am i, really?</p>
-        <h2 className="mt-2 text-4xl font-bold md:text-6xl">
-          More Than <span className="text-gradient">Just Code</span>
+    <section id="about" className="relative mx-auto max-w-7xl px-6 py-24">
+      <div className="border-t border-border/60 pt-12">
+        <p className="text-[10px] uppercase tracking-[0.4em] text-olive">02 — About</p>
+        <h2 className="editorial-h mt-4 text-5xl md:text-7xl">
+          Beyond the <span className="italic text-cherry">Screen</span>
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          I'm the loud one at the back of the lecture hall who's also somehow taking the best notes. I love
-          shipping side projects, talking to strangers on long bike rides, and turning Friday night ideas into
-          Monday morning demos.
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          There's a person behind the commits — someone who reads slowly, takes the long way home,
+          and finds the same joy on a stage or on a winding road as in a well-written function.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
-        {polaroids.map((p, i) => (
+      <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-6">
+        {hobbies.map((label, i) => (
           <motion.div
-            key={p.label}
-            initial={{ opacity: 0, y: 30, rotate: 0 }}
-            whileInView={{ opacity: 1, y: 0, rotate: p.rotate }}
-            whileHover={{ rotate: 0, scale: 1.04, y: -6 }}
+            key={label}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: i * 0.08, type: "spring", stiffness: 120 }}
-            className="group cursor-pointer"
-            data-cursor-hover
+            transition={{ duration: 0.7, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="rounded-md border-2 border-ink bg-card p-3 pb-4 shadow-[6px_6px_0_var(--ink)]">
-              <div
-                className="flex aspect-square w-full items-center justify-center border-4 border-dashed border-muted-foreground/40 text-muted-foreground"
-                style={{ background: `color-mix(in oklab, ${p.color} 25%, white)` }}
-              >
-                <div className="flex flex-col items-center gap-1 text-xs">
-                  <ImagePlus className="h-7 w-7" />
-                  <span>Drop photo</span>
-                </div>
+            <div className="aspect-[3/4] w-full bg-card">
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-muted-foreground/30 text-muted-foreground">
+                <ImagePlus className="h-5 w-5 opacity-50" />
               </div>
-              <p className="mt-3 text-center font-hand text-xl text-ink">{p.label}</p>
             </div>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              {label}
+            </p>
           </motion.div>
         ))}
       </div>
