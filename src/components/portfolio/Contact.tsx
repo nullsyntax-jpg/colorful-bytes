@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Linkedin, Github, Instagram, Mail, Send } from "lucide-react";
 import { toast } from "sonner";
+
+const socials = [
+  { label: "LinkedIn", href: "#" },
+  { label: "GitHub", href: "#" },
+  { label: "Instagram", href: "#" },
+  { label: "Email", href: "mailto:hello@example.com" },
+];
 
 export function Contact() {
   const [sending, setSending] = useState(false);
@@ -11,92 +17,83 @@ export function Contact() {
     setSending(true);
     setTimeout(() => {
       setSending(false);
-      toast.success("Message launched! 🚀 I'll get back to you soon.");
+      toast.success("Message sent. I'll be in touch soon.");
       (e.target as HTMLFormElement).reset();
-    }, 800);
+    }, 700);
   };
 
-  const socials = [
-    { icon: Linkedin, href: "#", label: "LinkedIn", color: "var(--sky)" },
-    { icon: Github, href: "#", label: "GitHub", color: "var(--ink)" },
-    { icon: Instagram, href: "#", label: "Instagram", color: "var(--coral)" },
-    { icon: Mail, href: "#", label: "Email", color: "var(--grape)" },
-  ];
-
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-12 text-center">
-        <p className="font-hand text-2xl text-coral">don't be shy</p>
-        <h2 className="mt-2 text-4xl font-bold md:text-6xl">
-          Let's <span className="text-gradient">Talk!</span>
+    <section id="contact" className="relative mx-auto max-w-7xl px-6 py-24">
+      <div className="mb-14 border-b border-border/60 pb-6">
+        <p className="text-[10px] uppercase tracking-[0.4em] text-olive">07 — Contact</p>
+        <h2 className="editorial-h mt-3 text-5xl md:text-7xl">
+          Get in <span className="italic text-cherry">Touch</span>
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-          Whether it's an internship, a collab, or just a good conversation — I'm always down.
-        </p>
       </div>
 
-      <motion.form
-        onSubmit={onSubmit}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="neo-card mx-auto max-w-2xl space-y-4 p-8"
-      >
-        <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-16 md:grid-cols-[1fr_1fr]">
+        <motion.form
+          onSubmit={onSubmit}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-8"
+        >
           <label className="block">
-            <span className="text-sm font-semibold">Your Name</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Name</span>
             <input
               required
               type="text"
-              placeholder="Cool human"
-              className="mt-1 w-full rounded-xl border-2 border-ink bg-background px-4 py-3 focus:outline-none focus:ring-4 focus:ring-grape/30"
+              className="mt-3 w-full border-b border-border/60 bg-transparent py-2 text-foreground focus:border-olive focus:outline-none"
             />
           </label>
           <label className="block">
-            <span className="text-sm font-semibold">Email</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Email</span>
             <input
               required
               type="email"
-              placeholder="you@somewhere.com"
-              className="mt-1 w-full rounded-xl border-2 border-ink bg-background px-4 py-3 focus:outline-none focus:ring-4 focus:ring-grape/30"
+              className="mt-3 w-full border-b border-border/60 bg-transparent py-2 text-foreground focus:border-olive focus:outline-none"
             />
           </label>
-        </div>
-        <label className="block">
-          <span className="text-sm font-semibold">Message</span>
-          <textarea
-            required
-            rows={5}
-            placeholder="Say hi, pitch a project, or send a meme..."
-            className="mt-1 w-full rounded-xl border-2 border-ink bg-background px-4 py-3 focus:outline-none focus:ring-4 focus:ring-grape/30"
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={sending}
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-coral px-6 py-3.5 text-lg font-bold text-primary-foreground shadow-[6px_6px_0_var(--ink)] transition hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[9px_9px_0_var(--ink)] disabled:opacity-60"
-        >
-          {sending ? "Launching..." : "Send It"}
-          <Send className="h-5 w-5 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </button>
-      </motion.form>
+          <label className="block">
+            <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Message</span>
+            <textarea
+              required
+              rows={4}
+              className="mt-3 w-full resize-none border-b border-border/60 bg-transparent py-2 text-foreground focus:border-olive focus:outline-none"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={sending}
+            className="group inline-flex items-center gap-3 border-b border-cherry pb-1 text-sm tracking-wide text-foreground transition-colors hover:text-cherry disabled:opacity-50"
+          >
+            {sending ? "Sending" : "Send"}
+            <span className="transition-transform group-hover:translate-x-1">→</span>
+          </button>
+        </motion.form>
 
-      <div className="mt-10 flex justify-center gap-4">
-        {socials.map((s) => {
-          const Icon = s.icon;
-          return (
-            <a
-              key={s.label}
-              href={s.href}
-              aria-label={s.label}
-              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink shadow-[4px_4px_0_var(--ink)] transition hover:-translate-y-1 hover:rotate-[-6deg] hover:shadow-[6px_6px_0_var(--ink)]"
-              style={{ background: s.color, color: s.label === "GitHub" ? "white" : "var(--ink)" }}
-              data-cursor-hover
-            >
-              <Icon className="h-6 w-6" />
-            </a>
-          );
-        })}
+        <div className="space-y-8">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Elsewhere</p>
+            <ul className="mt-6 space-y-4">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    className="group inline-flex items-baseline gap-4 text-2xl text-foreground transition-colors hover:text-olive md:text-3xl"
+                  >
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                      {s.label}
+                    </span>
+                    <span className="editorial-h italic">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );
