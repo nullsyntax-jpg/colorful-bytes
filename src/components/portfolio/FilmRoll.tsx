@@ -1,5 +1,5 @@
-import { motion } from "motion/react";
-import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import { ImagePlus } from "lucide-react";
 
 const places = [
@@ -8,11 +8,16 @@ const places = [
 ];
 
 export function FilmRoll() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [dragging, setDragging] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  // Move from 10% to -60% of track width as the section scrolls through viewport
+  const x = useTransform(scrollYProgress, [0, 1], ["5%", "-55%"]);
 
   return (
-    <section id="travel" className="relative py-24">
+    <section id="travel" ref={sectionRef} className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-10 flex items-end justify-between gap-6 border-b border-border/60 pb-6">
           <div>
@@ -22,7 +27,7 @@ export function FilmRoll() {
             </h2>
           </div>
           <p className="hidden text-[11px] uppercase tracking-[0.3em] text-muted-foreground md:block">
-            Drag &nbsp;←→
+            Scroll &nbsp;↓
           </p>
         </div>
       </div>
@@ -39,15 +44,7 @@ export function FilmRoll() {
             backgroundRepeat: "repeat-x",
           }}
         >
-          <motion.div
-            ref={trackRef}
-            drag="x"
-            dragConstraints={{ left: -1800, right: 0 }}
-            dragElastic={0.05}
-            onDragStart={() => setDragging(true)}
-            onDragEnd={() => setDragging(false)}
-            className={`flex gap-4 px-6 ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
-          >
+          <motion.div style={{ x }} className="flex gap-4 px-6 will-change-transform">
             {places.map((p, i) => (
               <div
                 key={i}
