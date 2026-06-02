@@ -16,7 +16,7 @@ export function FilmRoll() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-10 flex items-end justify-between gap-6 border-b border-border/60 pb-6">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.4em] text-olive">03 — On the road</p>
+            <p className="text-[10px] uppercase tracking-[0.4em] text-olive">06 — On the road</p>
             <h2 className="editorial-h mt-3 text-5xl md:text-7xl">
               Places I've <span className="italic text-cherry">Been</span>
             </h2>

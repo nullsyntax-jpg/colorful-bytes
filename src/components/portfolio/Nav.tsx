@@ -2,10 +2,10 @@ import { motion } from "motion/react";
 
 const links = [
   { href: "#about", label: "About" },
-  { href: "#travel", label: "Travel" },
-  { href: "#hobbies", label: "Hobbies" },
-  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#hobbies", label: "Hobbies" },
+  { href: "#travel", label: "Travel" },
   { href: "#contact", label: "Contact" },
 ];
 

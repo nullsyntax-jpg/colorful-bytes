@@ -15,7 +15,7 @@ export function MoodBoard() {
     <section id="hobbies" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-14 border-b border-border/60 pb-6">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-olive">04 — Off duty</p>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-olive">05 — Off duty</p>
           <h2 className="editorial-h mt-3 text-5xl md:text-7xl">
             Other Sides <span className="italic text-cherry">of Me</span>
           </h2>
