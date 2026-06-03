@@ -9,6 +9,14 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
+function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navHeight = 72;
+  const top = el.getBoundingClientRect().top + window.scrollY - navHeight;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+
 export function Nav() {
   return (
     <motion.nav
@@ -18,18 +26,21 @@ export function Nav() {
       className="fixed top-0 left-0 right-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        <a href="#home" className="editorial-h text-xl cursor-pointer">
+        <button
+          onClick={() => scrollToId("home")}
+          className="editorial-h text-xl cursor-pointer bg-transparent border-0 p-0"
+        >
           Janhavi <span className="italic text-cherry">P.</span>
-        </a>
+        </button>
         <div className="hidden gap-8 md:flex">
           {links.map((l) => (
-            <a
+            <button
               key={l.href}
-              href={l.href}
-              className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => scrollToId(l.href.replace("#", ""))}
+              className="bg-transparent border-0 p-0 text-[11px] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
             >
               {l.label}
-            </a>
+            </button>
           ))}
         </div>
       </div>
