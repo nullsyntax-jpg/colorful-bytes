@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 
@@ -13,28 +13,23 @@ export function FilmRoll() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
+  const [loopWidth, setLoopWidth] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [topIndex, setTopIndex] = useState(0);
 
   useEffect(() => {
     const measure = () => {
-      if (!trackRef.current || !viewportRef.current) return;
-      const trackW = trackRef.current.scrollWidth;
-      const viewW = viewportRef.current.clientWidth;
-      setDistance(Math.max(0, trackW - viewW));
+      if (!trackRef.current) return;
+      // Track contains two copies; loop distance is half the scrollWidth
+      setLoopWidth(trackRef.current.scrollWidth / 2);
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  // Scroll the full track length from start to end
-  const x = useTransform(scrollYProgress, [0.1, 0.9], [0, -distance]);
+  // Auto-roll: ~60px/sec
+  const duration = loopWidth > 0 ? loopWidth / 60 : 40;
 
   const openStack = (i: number) => {
     setOpenIndex(i);
@@ -80,23 +75,35 @@ export function FilmRoll() {
             backgroundRepeat: "repeat-x",
           }}
         >
-          <motion.div ref={trackRef} style={{ x }} className="flex gap-4 px-6 will-change-transform">
-            {places.map((p, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => openStack(i)}
-                className="relative h-56 w-80 shrink-0 border border-border/70 bg-card md:h-72 md:w-[26rem] cursor-pointer"
-              >
-                <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-muted-foreground/30 text-muted-foreground">
-                  <ImagePlus className="h-6 w-6 opacity-50" />
-                  <span className="text-[10px] uppercase tracking-[0.3em]">{p}</span>
-                </div>
-                <span className="absolute bottom-2 left-3 text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60">
-                  {String(i + 1).padStart(2, "0")} / {places.length}
-                </span>
-              </button>
-            ))}
+          <motion.div
+            ref={trackRef}
+            className="flex gap-4 px-6 will-change-transform"
+            animate={loopWidth > 0 ? { x: [0, -loopWidth] } : undefined}
+            transition={{
+              duration,
+              ease: "linear",
+              repeat: Infinity,
+            }}
+          >
+            {[...places, ...places].map((p, i) => {
+              const realIndex = i % places.length;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => openStack(realIndex)}
+                  className="relative h-56 w-80 shrink-0 border border-border/70 bg-card md:h-72 md:w-[26rem] cursor-pointer"
+                >
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-muted-foreground/30 text-muted-foreground">
+                    <ImagePlus className="h-6 w-6 opacity-50" />
+                    <span className="text-[10px] uppercase tracking-[0.3em]">{p}</span>
+                  </div>
+                  <span className="absolute bottom-2 left-3 text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60">
+                    {String(realIndex + 1).padStart(2, "0")} / {places.length}
+                  </span>
+                </button>
+              );
+            })}
           </motion.div>
         </div>
       </div>
