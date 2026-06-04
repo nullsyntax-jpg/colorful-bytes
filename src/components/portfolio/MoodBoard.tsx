@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "motion/react";
-import { ImagePlus, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ImagePlus, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const items = [
@@ -7,31 +7,41 @@ const items = [
   { label: "Photography", h: "h-64", parallax: 10, count: 4 },
   { label: "Fashion", h: "h-96", parallax: -30, count: 4 },
   { label: "Bike Rides", h: "h-72", parallax: 15, count: 4 },
-  { label: "Reading", h: "h-60", parallax: -10, count: 4 },
+  { label: "Campus Memories", h: "h-60", parallax: -10, count: 9 },
   { label: "Cooking", h: "h-80", parallax: 25, count: 4 },
 ];
 
 export function MoodBoard() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [slide, setSlide] = useState(0);
+  const [top, setTop] = useState(0);
 
   const activeItem = openIndex !== null ? items[openIndex] : null;
 
   useEffect(() => {
     if (openIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (!activeItem) return;
       if (e.key === "Escape") setOpenIndex(null);
-      if (e.key === "ArrowRight") setSlide((s) => (s + 1) % activeItem.count);
-      if (e.key === "ArrowLeft") setSlide((s) => (s - 1 + activeItem.count) % activeItem.count);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [openIndex, activeItem]);
+  }, [openIndex]);
 
   const openGallery = (i: number) => {
     setOpenIndex(i);
-    setSlide(0);
+    setTop(0);
+  };
+
+  const advance = () => {
+    if (!activeItem) return;
+    setTop((t) => (t + 1) % activeItem.count);
+  };
+
+  // Deterministic small rotations/offsets per index for a natural pile
+  const tilt = (i: number) => {
+    const rots = [-6, 4, -3, 5, -5, 3, -4, 6, -2];
+    const xs = [-12, 10, -6, 14, -10, 8, -4, 12, -8];
+    const ys = [8, -6, 10, -4, 6, -10, 4, -8, 2];
+    return { r: rots[i % rots.length], x: xs[i % xs.length], y: ys[i % ys.length] };
   };
 
   return (
@@ -92,52 +102,52 @@ export function MoodBoard() {
             >
               <X className="h-6 w-6" />
             </button>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setSlide((s) => (s - 1 + activeItem.count) % activeItem.count);
-              }}
-              className="absolute left-4 md:left-10 text-muted-foreground hover:text-foreground"
-              aria-label="Previous"
-            >
-              <ChevronLeft className="h-8 w-8" />
-            </button>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setSlide((s) => (s + 1) % activeItem.count);
-              }}
-              className="absolute right-4 md:right-10 text-muted-foreground hover:text-foreground"
-              aria-label="Next"
-            >
-              <ChevronRight className="h-8 w-8" />
-            </button>
             <div
-              className="relative w-full max-w-4xl"
+              className="relative flex flex-col items-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="mb-4 text-[10px] uppercase tracking-[0.4em] text-olive">
+              <p className="mb-6 text-[10px] uppercase tracking-[0.4em] text-olive">
                 {activeItem.label}
               </p>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={slide}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="aspect-[4/3] w-full bg-card"
-                >
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 border border-dashed border-muted-foreground/30 text-muted-foreground">
-                    <ImagePlus className="h-8 w-8 opacity-50" />
-                    <span className="text-[10px] uppercase tracking-[0.3em]">
-                      {activeItem.label} — {String(slide + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-              <p className="mt-4 text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                {String(slide + 1).padStart(2, "0")} / {String(activeItem.count).padStart(2, "0")}
+              <button
+                type="button"
+                onClick={advance}
+                className="relative h-[60vh] w-[80vw] max-w-2xl cursor-pointer"
+                aria-label="Next photo"
+              >
+                {Array.from({ length: activeItem.count }).map((_, i) => {
+                  // order so the "top" card is rendered last
+                  const offset = (i - top + activeItem.count) % activeItem.count;
+                  const isTop = offset === 0;
+                  const t = tilt(i);
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={false}
+                      animate={{
+                        x: isTop ? 0 : t.x,
+                        y: isTop ? 0 : t.y,
+                        rotate: isTop ? 0 : t.r,
+                        scale: isTop ? 1 : 0.97,
+                        zIndex: 100 - offset,
+                        opacity: offset > 5 ? 0 : 1,
+                      }}
+                      transition={{ type: "spring", stiffness: 220, damping: 26 }}
+                      style={{ zIndex: 100 - offset }}
+                      className="absolute inset-0 bg-card p-3 pb-12 shadow-2xl"
+                    >
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-3 border border-dashed border-muted-foreground/30 text-muted-foreground">
+                        <ImagePlus className="h-8 w-8 opacity-50" />
+                        <span className="text-[10px] uppercase tracking-[0.3em]">
+                          {activeItem.label} — {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </button>
+              <p className="mt-6 text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                Tap photo · {String(top + 1).padStart(2, "0")} / {String(activeItem.count).padStart(2, "0")}
               </p>
             </div>
           </motion.div>
