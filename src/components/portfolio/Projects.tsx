@@ -32,7 +32,7 @@ export function Projects() {
   return (
     <section id="projects" className="relative mx-auto max-w-7xl px-6 py-24">
       <div className="mb-14 border-b border-border/60 pb-6">
-        <p className="text-[10px] uppercase tracking-[0.4em] text-olive">03 — Selected work</p>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-olive">05 — Selected work</p>
         <h2 className="editorial-h mt-3 text-5xl md:text-7xl">
           Things I've <span className="italic text-cherry">Built</span>
         </h2>

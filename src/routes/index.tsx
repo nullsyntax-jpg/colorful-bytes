@@ -5,6 +5,8 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Splash } from "@/components/portfolio/Splash";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
+import { AcademicJourney } from "@/components/portfolio/AcademicJourney";
+import { Coursework } from "@/components/portfolio/Coursework";
 import { FilmRoll } from "@/components/portfolio/FilmRoll";
 import { MoodBoard } from "@/components/portfolio/MoodBoard";
 import { Skills } from "@/components/portfolio/Skills";
@@ -33,6 +35,8 @@ function Index() {
         {!splashOpen && <Nav />}
         <Hero />
         <About />
+        <AcademicJourney />
+        <Coursework />
         <Projects />
         <Skills />
         <MoodBoard />

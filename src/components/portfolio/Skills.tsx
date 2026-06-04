@@ -11,7 +11,7 @@ export function Skills() {
   return (
     <section id="skills" className="relative mx-auto max-w-7xl px-6 py-24">
       <div className="mb-14 border-b border-border/60 pb-6">
-        <p className="text-[10px] uppercase tracking-[0.4em] text-olive">04 — Toolkit</p>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-olive">06 — Toolkit</p>
         <h2 className="editorial-h mt-3 text-5xl md:text-7xl">
           What I <span className="italic text-cherry">Work With</span>
         </h2>
