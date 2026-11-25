@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Coursework } from "@/components/portfolio/Coursework";
 
 const entries = [
   {
@@ -71,6 +72,8 @@ export function AcademicJourney() {
           })}
         </div>
       </div>
+
+      <Coursework />
     </section>
   );
 }

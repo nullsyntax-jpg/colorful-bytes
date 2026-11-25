@@ -1,0 +1,1 @@
+- Keep Coursework as a sub-block of AcademicJourney rather than a separate top-level section, matching the portfolio's grouped academic layout.

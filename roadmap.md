@@ -1,0 +1,2 @@
+- [ ] Finish Selected Work case studies, verify the latest preview, apply the required package update, and commit.
+- [ ] Redesign About; consolidate Coursework under Academic; remove Hobbies and Travel sections; reorder navigation to About, Projects, Skills, Academic, Contact.

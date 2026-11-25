@@ -15,12 +15,12 @@ const courses = [
 
 export function Coursework() {
   return (
-    <section id="coursework" className="relative mx-auto max-w-7xl px-6 py-24">
-      <div className="mb-14 border-b border-border/60 pb-6">
-        <p className="text-[10px] uppercase tracking-[0.4em] text-olive">04 — Coursework</p>
-        <h2 className="editorial-h mt-3 text-5xl md:text-7xl">
+    <div id="coursework" className="mt-20 border-t border-border/60 pt-10">
+      <div className="mb-10 border-b border-border/60 pb-6">
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-olive">Coursework</p>
+        <h3 className="editorial-h mt-3 text-4xl md:text-5xl">
           What I've <span className="italic text-cherry">Studied</span>
-        </h2>
+        </h3>
       </div>
 
       <div className="flex flex-wrap gap-3 md:gap-4">
@@ -37,6 +37,6 @@ export function Coursework() {
           </motion.span>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
