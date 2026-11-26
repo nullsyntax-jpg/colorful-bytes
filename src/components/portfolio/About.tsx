@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import portraitAsset from "@/assets/janhavi-about-portrait.jpg.asset.json";
 
 const portraitImage: string = portraitAsset.url;
-const resumePdfUrl: string | null = null;
+const resumeDocumentUrl = "https://docs.google.com/document/d/1YYt28gwyp4xbfclGIiiyDfpEXRw-E6F5v3dUAGAzHKg/edit?usp=sharing";
 const beyondCode = ["Travel", "Anchoring", "Hackathons", "Riding", "Reading", "Fashion"];
 
 function AboutBlock({
@@ -102,10 +102,10 @@ export function About() {
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
-              {resumePdfUrl ? (
+              {resumeDocumentUrl ? (
                 <Button asChild className="rounded-full px-6">
-                  <a href={resumePdfUrl} target="_blank" rel="noopener noreferrer">
-                    Download Resume
+                  <a href={resumeDocumentUrl} target="_blank" rel="noopener noreferrer">
+                    View Resume
                   </a>
                 </Button>
               ) : null}
