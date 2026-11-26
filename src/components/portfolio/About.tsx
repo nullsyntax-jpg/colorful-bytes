@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
+import portraitAsset from "@/assets/janhavi-about-portrait.jpg.asset.json";
 
-const portraitImage: string | null = null;
+const portraitImage: string = portraitAsset.url;
 const resumePdfUrl: string | null = null;
 const beyondCode = ["Travel", "Anchoring", "Hackathons", "Riding", "Reading", "Fashion"];
 
