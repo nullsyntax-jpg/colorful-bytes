@@ -9,6 +9,8 @@ import { AcademicJourney } from "@/components/portfolio/AcademicJourney";
 import { Skills } from "@/components/portfolio/Skills";
 import { Projects } from "@/components/portfolio/Projects";
 import { Contact } from "@/components/portfolio/Contact";
+import { MoodBoard } from "@/components/portfolio/MoodBoard";
+import { FilmRoll } from "@/components/portfolio/FilmRoll";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,6 +39,8 @@ function Index() {
         <AcademicJourney />
         <Projects />
         <Skills />
+        <MoodBoard />
+        <FilmRoll />
         <Contact />
         <footer className="border-t border-border/60 py-10 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">
           Designed &amp; built by Janhavi Patil

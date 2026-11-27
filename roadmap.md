@@ -1,3 +1,3 @@
 - [x] Finish Selected Work case studies, verify the latest preview, and apply the required package update.
 - [x] Redesign About and add the supplied portrait; consolidate Coursework under Academic, remove separate Hobbies and Travel sections, and set navigation to About, Projects, Skills, Academic, Contact.
-- [ ] Restore the Hobbies and Travel sections and add them back to navigation.
+- [x] Restore the Hobbies and Travel sections and add them back to navigation.
