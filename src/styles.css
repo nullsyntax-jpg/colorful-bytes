@@ -178,4 +178,8 @@
     letter-spacing: -0.04em;
     line-height: 0.95;
   }
+  .hero-portrait-mask {
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 75%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 75%, transparent 100%);
+  }
 }
