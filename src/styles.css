@@ -179,7 +179,13 @@
     line-height: 0.95;
   }
   .hero-portrait-mask {
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 75%, transparent 100%);
-    mask-image: radial-gradient(ellipse at center, #000 75%, transparent 100%);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 10%, #000 88%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 10%, #000 88%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+    mask-composite: intersect;
   }
 }

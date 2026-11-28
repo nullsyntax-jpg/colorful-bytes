@@ -77,7 +77,7 @@ export function Hero() {
         initial={{ opacity: 0, y: reducedMotion ? 0 : 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="order-1 lg:col-start-2 lg:row-start-1"
+        className="relative z-10 order-1 lg:col-start-2 lg:row-start-1"
       >
         <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-olive">
           01 — Introduction
